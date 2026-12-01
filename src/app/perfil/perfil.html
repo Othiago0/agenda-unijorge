@@ -1,0 +1,20 @@
+@if (perfil(); as p) {
+  <h2>Olá, {{ p.firstName }} {{ p.lastName }}</h2>
+  <p>{{ p.email }}</p>
+  <button type="button" (click)="sair()">Sair</button>
+}
+
+<h3>Buscar CEP</h3>
+
+<form (submit)="$event.preventDefault(); buscarCep()">
+  <input type="text" placeholder="40140-110" [value]="cep()" (input)="atualizarCep($event)" />
+  <button type="submit">Buscar</button>
+</form>
+
+@if (endereco(); as e) {
+  <p>{{ e.rua }}, {{ e.bairro }}, {{ e.cidade }}/{{ e.uf }}</p>
+}
+
+@if (mensagemCep()) {
+  <p class="erro">{{ mensagemCep() }}</p>
+}

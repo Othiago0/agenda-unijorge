@@ -1,0 +1,19 @@
+<h2>Entrar</h2>
+
+<form (submit)="$event.preventDefault(); entrar()">
+  <label>
+    Usuário
+    <input type="text" [value]="usuario()" (input)="atualizar('usuario', $event)" />
+  </label>
+
+  <label>
+    Senha
+    <input type="password" [value]="senha()" (input)="atualizar('senha', $event)" />
+  </label>
+
+  <button type="submit">Entrar</button>
+</form>
+
+@if (erro()) {
+  <p class="erro">{{ erro() }}</p>
+}
