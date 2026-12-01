@@ -4,7 +4,8 @@
 @for (p of participantes; track p.id) {
   <div class="participante">
     <span class="avatar">{{ p.descricao | iniciais }}</span>
-    <b>{{ p.descricao }}</b>
+    <b>{{ p.descricao | resumo:40 }}</b>
+    <span>{{ p.email | mascaraEmail }}</span>
     <span>{{ p.telefone | telefone }}</span>
     <span>{{ p.formaPagamento | formaPagamento }}</span>
   </div>

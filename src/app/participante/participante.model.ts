@@ -5,5 +5,6 @@ export interface Participante {
   eventoId: number;
   descricao: string;
   telefone: string;
+  email?: string;
   formaPagamento: FormaPagamento;
 }
