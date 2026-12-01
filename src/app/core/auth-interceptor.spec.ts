@@ -63,7 +63,7 @@ describe('erroInterceptor', () => {
     localStorage.clear();
     TestBed.configureTestingModule({
       providers: [
-        provideRouter([]),
+        provideRouter([{ path: 'entrar', children: [] }]),
         provideHttpClient(withInterceptors([authInterceptor, erroInterceptor])),
         provideHttpClientTesting()
       ]
