@@ -6,6 +6,7 @@ import { Evento } from './evento/evento';
 import { Participante } from './participante/participante';
 import { Entrar } from './entrar/entrar';
 import { Perfil } from './perfil/perfil';
+import { FichaPessoa } from './pessoa/ficha-pessoa/ficha-pessoa';
 
 export const routes: Routes = [
     {
@@ -16,6 +17,10 @@ export const routes: Routes = [
     {
         path:'pessoa',
         component: Pessoa
+    },
+    {
+        path:'ficha',
+        component: FichaPessoa
     },
     {
         path:'evento',

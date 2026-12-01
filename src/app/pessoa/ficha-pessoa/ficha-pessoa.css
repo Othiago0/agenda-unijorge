@@ -1,0 +1,64 @@
+form {
+    max-width: 500px;
+}
+
+fieldset {
+    border: 1px solid #d3dbe4;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+legend,
+label,
+.titulo {
+    font-weight: bold;
+}
+
+label,
+.titulo {
+    display: block;
+    margin-top: 10px;
+}
+
+input,
+select {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 6px;
+}
+
+.opcoes {
+    display: flex;
+    gap: 16px;
+}
+
+.opcao {
+    font-weight: normal;
+}
+
+.opcao input {
+    width: auto;
+}
+
+.erro,
+.resumo {
+    color: #c0182f;
+}
+
+.erro {
+    display: block;
+}
+
+.resumo {
+    font-weight: bold;
+}
+
+.cartao {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #d3dbe4;
+    border-radius: 8px;
+    padding: 10px 16px;
+    margin-bottom: 8px;
+    max-width: 500px;
+}

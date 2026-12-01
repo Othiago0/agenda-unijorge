@@ -1,0 +1,286 @@
+<h2>Ficha de cadastro</h2>
+
+<p class="resumo">{{ totalDeErros }} campo(s) com erro</p>
+
+<form (ngSubmit)="salvar()">
+  <fieldset>
+    <legend>Identificação</legend>
+
+    <label for="nome">Nome completo</label>
+    <input id="nome" name="nome" type="text"
+           [(ngModel)]="rascunho.nome" (blur)="marcarTocado('nome')">
+    @if (tocados['nome'] && erros.nome) {
+      <small class="erro">{{ erros.nome }}</small>
+    }
+
+    <label for="nomeSocial">Nome social (opcional)</label>
+    <input id="nomeSocial" name="nomeSocial" type="text"
+           [(ngModel)]="rascunho.nomeSocial" (blur)="marcarTocado('nomeSocial')">
+    @if (tocados['nomeSocial'] && erros.nomeSocial) {
+      <small class="erro">{{ erros.nomeSocial }}</small>
+    }
+
+    <label for="dataNascimento">Data de nascimento</label>
+    <input id="dataNascimento" name="dataNascimento" type="date"
+           [(ngModel)]="rascunho.dataNascimento" (blur)="marcarTocado('dataNascimento')">
+    @if (tocados['dataNascimento'] && erros.dataNascimento) {
+      <small class="erro">{{ erros.dataNascimento }}</small>
+    }
+
+    <label for="sexo">Sexo</label>
+    <select id="sexo" name="sexo" [(ngModel)]="rascunho.sexo" (blur)="marcarTocado('sexo')">
+      <option value="">Selecione</option>
+      <option value="feminino">Feminino</option>
+      <option value="masculino">Masculino</option>
+      <option value="outro">Outro</option>
+      <option value="nao-informar">Prefiro não informar</option>
+    </select>
+    @if (tocados['sexo'] && erros.sexo) {
+      <small class="erro">{{ erros.sexo }}</small>
+    }
+
+    <label for="estadoCivil">Estado civil (opcional)</label>
+    <select id="estadoCivil" name="estadoCivil" [(ngModel)]="rascunho.estadoCivil" (blur)="marcarTocado('estadoCivil')">
+      <option value="">Selecione</option>
+      <option value="solteiro">Solteiro(a)</option>
+      <option value="casado">Casado(a)</option>
+      <option value="divorciado">Divorciado(a)</option>
+      <option value="viuvo">Viúvo(a)</option>
+    </select>
+    @if (tocados['estadoCivil'] && erros.estadoCivil) {
+      <small class="erro">{{ erros.estadoCivil }}</small>
+    }
+
+    <label for="nacionalidade">Nacionalidade</label>
+    <select id="nacionalidade" name="nacionalidade" [(ngModel)]="rascunho.nacionalidade" (blur)="marcarTocado('nacionalidade')">
+      <option value="">Selecione</option>
+      <option value="brasileira">Brasileira</option>
+      <option value="estrangeira">Estrangeira</option>
+    </select>
+    @if (tocados['nacionalidade'] && erros.nacionalidade) {
+      <small class="erro">{{ erros.nacionalidade }}</small>
+    }
+
+    <label for="nomeMae">Nome da mãe</label>
+    <input id="nomeMae" name="nomeMae" type="text"
+           [(ngModel)]="rascunho.nomeMae" (blur)="marcarTocado('nomeMae')">
+    @if (tocados['nomeMae'] && erros.nomeMae) {
+      <small class="erro">{{ erros.nomeMae }}</small>
+    }
+  </fieldset>
+
+  <fieldset>
+    <legend>Documentos</legend>
+
+    <label for="cpf">CPF</label>
+    <input id="cpf" name="cpf" type="text" placeholder="000.000.000-00"
+           [(ngModel)]="rascunho.cpf" (blur)="marcarTocado('cpf')">
+    @if (tocados['cpf'] && erros.cpf) {
+      <small class="erro">{{ erros.cpf }}</small>
+    }
+
+    <label for="rg">RG (opcional)</label>
+    <input id="rg" name="rg" type="text"
+           [(ngModel)]="rascunho.rg" (blur)="marcarTocado('rg')">
+    @if (tocados['rg'] && erros.rg) {
+      <small class="erro">{{ erros.rg }}</small>
+    }
+
+    <label for="passaporte">Passaporte (obrigatório para estrangeiro)</label>
+    <input id="passaporte" name="passaporte" type="text"
+           [(ngModel)]="rascunho.passaporte" (blur)="marcarTocado('passaporte')">
+    @if (tocados['passaporte'] && erros.passaporte) {
+      <small class="erro">{{ erros.passaporte }}</small>
+    }
+  </fieldset>
+
+  <fieldset>
+    <legend>Contato</legend>
+
+    <label for="email">E-mail</label>
+    <input id="email" name="email" type="email"
+           [(ngModel)]="rascunho.email" (blur)="marcarTocado('email')">
+    @if (tocados['email'] && erros.email) {
+      <small class="erro">{{ erros.email }}</small>
+    }
+
+    <label for="emailAlternativo">E-mail alternativo (opcional)</label>
+    <input id="emailAlternativo" name="emailAlternativo" type="email"
+           [(ngModel)]="rascunho.emailAlternativo" (blur)="marcarTocado('emailAlternativo')">
+    @if (tocados['emailAlternativo'] && erros.emailAlternativo) {
+      <small class="erro">{{ erros.emailAlternativo }}</small>
+    }
+
+    <label for="telefone">Telefone (obrigatório para professor)</label>
+    <input id="telefone" name="telefone" type="tel" placeholder="(71) 3333-4444"
+           [(ngModel)]="rascunho.telefone" (blur)="marcarTocado('telefone')">
+    @if (tocados['telefone'] && erros.telefone) {
+      <small class="erro">{{ erros.telefone }}</small>
+    }
+
+    <label for="celular">Celular</label>
+    <input id="celular" name="celular" type="tel" placeholder="(71) 98888-7777"
+           [(ngModel)]="rascunho.celular" (blur)="marcarTocado('celular')">
+    @if (tocados['celular'] && erros.celular) {
+      <small class="erro">{{ erros.celular }}</small>
+    }
+  </fieldset>
+
+  <fieldset>
+    <legend>Endereço</legend>
+
+    <label for="cep">CEP</label>
+    <input id="cep" name="cep" type="text" placeholder="00000-000"
+           [(ngModel)]="rascunho.endereco.cep" (blur)="marcarTocado('cep')">
+    @if (tocados['cep'] && erros.cep) {
+      <small class="erro">{{ erros.cep }}</small>
+    }
+
+    <label for="logradouro">Logradouro</label>
+    <input id="logradouro" name="logradouro" type="text"
+           [(ngModel)]="rascunho.endereco.logradouro" (blur)="marcarTocado('logradouro')">
+    @if (tocados['logradouro'] && erros.logradouro) {
+      <small class="erro">{{ erros.logradouro }}</small>
+    }
+
+    <label for="numero">Número</label>
+    <input id="numero" name="numero" type="text"
+           [(ngModel)]="rascunho.endereco.numero" (blur)="marcarTocado('numero')">
+    @if (tocados['numero'] && erros.numero) {
+      <small class="erro">{{ erros.numero }}</small>
+    }
+
+    <label for="complemento">Complemento (opcional)</label>
+    <input id="complemento" name="complemento" type="text"
+           [(ngModel)]="rascunho.endereco.complemento" (blur)="marcarTocado('complemento')">
+    @if (tocados['complemento'] && erros.complemento) {
+      <small class="erro">{{ erros.complemento }}</small>
+    }
+
+    <label for="bairro">Bairro</label>
+    <input id="bairro" name="bairro" type="text"
+           [(ngModel)]="rascunho.endereco.bairro" (blur)="marcarTocado('bairro')">
+    @if (tocados['bairro'] && erros.bairro) {
+      <small class="erro">{{ erros.bairro }}</small>
+    }
+
+    <label for="cidade">Cidade</label>
+    <input id="cidade" name="cidade" type="text"
+           [(ngModel)]="rascunho.endereco.cidade" (blur)="marcarTocado('cidade')">
+    @if (tocados['cidade'] && erros.cidade) {
+      <small class="erro">{{ erros.cidade }}</small>
+    }
+
+    <label for="uf">UF</label>
+    <select id="uf" name="uf" [(ngModel)]="rascunho.endereco.uf" (blur)="marcarTocado('uf')">
+      <option value="">Selecione</option>
+      @for (uf of ufs; track uf) {
+        <option [value]="uf">{{ uf }}</option>
+      }
+    </select>
+    @if (tocados['uf'] && erros.uf) {
+      <small class="erro">{{ erros.uf }}</small>
+    }
+  </fieldset>
+
+  <fieldset>
+    <legend>Vínculo acadêmico</legend>
+
+    <span class="titulo">Vínculo</span>
+    <div class="opcoes">
+      <label class="opcao"><input type="radio" name="vinculo" value="aluno" [(ngModel)]="rascunho.vinculo"> Aluno</label>
+      <label class="opcao"><input type="radio" name="vinculo" value="professor" [(ngModel)]="rascunho.vinculo"> Professor</label>
+      <label class="opcao"><input type="radio" name="vinculo" value="convidado" [(ngModel)]="rascunho.vinculo"> Convidado</label>
+    </div>
+
+    <label for="curso">Curso</label>
+    <select id="curso" name="curso" [(ngModel)]="rascunho.curso" (blur)="marcarTocado('curso')">
+      <option value="">Selecione</option>
+      @for (curso of cursos; track curso) {
+        <option [value]="curso">{{ curso }}</option>
+      }
+    </select>
+    @if (tocados['curso'] && erros.curso) {
+      <small class="erro">{{ erros.curso }}</small>
+    }
+
+    <label for="matricula">Matrícula (obrigatória para aluno)</label>
+    <input id="matricula" name="matricula" type="text"
+           [(ngModel)]="rascunho.matricula" (blur)="marcarTocado('matricula')">
+    @if (tocados['matricula'] && erros.matricula) {
+      <small class="erro">{{ erros.matricula }}</small>
+    }
+
+    <label for="semestre">Semestre (obrigatório para aluno)</label>
+    <input id="semestre" name="semestre" type="number" min="1" max="12"
+           [(ngModel)]="rascunho.semestre" (blur)="marcarTocado('semestre')">
+    @if (tocados['semestre'] && erros.semestre) {
+      <small class="erro">{{ erros.semestre }}</small>
+    }
+
+    <label for="dataIngresso">Data de ingresso</label>
+    <input id="dataIngresso" name="dataIngresso" type="date"
+           [(ngModel)]="rascunho.dataIngresso" (blur)="marcarTocado('dataIngresso')">
+    @if (tocados['dataIngresso'] && erros.dataIngresso) {
+      <small class="erro">{{ erros.dataIngresso }}</small>
+    }
+  </fieldset>
+
+  <fieldset>
+    <legend>Acesso e preferências</legend>
+
+    <label for="senha">Senha</label>
+    <input id="senha" name="senha" type="password"
+           [(ngModel)]="rascunho.senha" (blur)="marcarTocado('senha')">
+    @if (tocados['senha'] && erros.senha) {
+      <small class="erro">{{ erros.senha }}</small>
+    }
+
+    <label for="confirmarSenha">Repita a senha</label>
+    <input id="confirmarSenha" name="confirmarSenha" type="password"
+           [(ngModel)]="rascunho.confirmarSenha" (blur)="marcarTocado('confirmarSenha')">
+    @if (tocados['confirmarSenha'] && erros.confirmarSenha) {
+      <small class="erro">{{ erros.confirmarSenha }}</small>
+    }
+
+    <label class="opcao" for="aceitaTermos">
+      <input id="aceitaTermos" name="aceitaTermos" type="checkbox"
+             [(ngModel)]="rascunho.aceitaTermos" (blur)="marcarTocado('aceitaTermos')">
+      Aceito os termos de uso
+    </label>
+    @if (tocados['aceitaTermos'] && erros.aceitaTermos) {
+      <small class="erro">{{ erros.aceitaTermos }}</small>
+    }
+
+    <label class="opcao" for="receberNovidades">
+      <input id="receberNovidades" name="receberNovidades" type="checkbox"
+             [(ngModel)]="rascunho.receberNovidades" (blur)="marcarTocado('receberNovidades')">
+      Quero receber novidades
+    </label>
+    @if (tocados['receberNovidades'] && erros.receberNovidades) {
+      <small class="erro">{{ erros.receberNovidades }}</small>
+    }
+
+    <label class="opcao" for="ativo">
+      <input id="ativo" name="ativo" type="checkbox"
+             [(ngModel)]="rascunho.ativo" (blur)="marcarTocado('ativo')">
+      Cadastro ativo
+    </label>
+    @if (tocados['ativo'] && erros.ativo) {
+      <small class="erro">{{ erros.ativo }}</small>
+    }
+  </fieldset>
+
+  <button type="submit" [disabled]="totalDeErros > 0">Salvar</button>
+</form>
+
+<h3>Pessoas ({{ pessoas.length }})</h3>
+
+@for (p of pessoas; track p.id) {
+  <article class="cartao">
+    <b>{{ p.nome }}</b>
+    <span>{{ p.email }} · {{ p.vinculo }}</span>
+  </article>
+} @empty {
+  <p>Nenhuma pessoa cadastrada.</p>
+}
