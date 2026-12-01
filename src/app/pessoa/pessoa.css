@@ -7,3 +7,17 @@
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
     background-color: #f5f5f5;
 }
+
+.cartao.invalido {
+    border: 2px solid #c0182f;
+}
+
+.erros {
+    color: #c0182f;
+}
+
+.aviso {
+    color: #c0182f;
+    font-weight: bold;
+    max-width: 500px;
+}

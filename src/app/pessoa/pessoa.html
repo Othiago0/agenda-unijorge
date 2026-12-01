@@ -1,12 +1,24 @@
 <h2>Pessoas</h2>
 
-@for (p of pessoas; track p.id){
-    <article class= "cartao">
-    <h3>{{ p.nome }}</h3>
-    <p>{{ p.curso }}</p>
-    <p>{{ p.email }}</p>
-     <small>{{ p.vinculo }}</small>   
-    </article>
-} @empty{
-    <p> Nenhuma pessoa cadastrada.</p>
+@for (aviso of avisosDeId; track aviso) {
+  <p class="aviso">{{ aviso }}</p>
+}
+
+@for (r of resultados; track r) {
+  <article class="cartao" [class.invalido]="r.erros.length > 0">
+    <h3>{{ r.pessoa.nome }}</h3>
+    <p>{{ r.pessoa.curso }}</p>
+    <p>{{ r.pessoa.email }}</p>
+    <small>{{ r.pessoa.vinculo }}</small>
+
+    @if (r.erros.length > 0) {
+      <ul class="erros">
+        @for (erro of r.erros; track erro) {
+          <li>{{ erro }}</li>
+        }
+      </ul>
+    }
+  </article>
+} @empty {
+  <p>Nenhuma pessoa cadastrada.</p>
 }

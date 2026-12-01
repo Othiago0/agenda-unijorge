@@ -1,5 +1,7 @@
 import { Component } from '@angular/core';
 import { Pessoa as PessoaModel } from './pessoa.model';
+import { PESSOAS } from './pessoa.dados';
+import { validarIdsUnicos, validarPessoa } from './pessoa.validacao';
 
 @Component({
   selector: 'app-pessoa',
@@ -8,40 +10,17 @@ import { Pessoa as PessoaModel } from './pessoa.model';
 })
 export class Pessoa {
   pessoas: PessoaModel[] = [
-  {
-id: 1,
-nome:'Ana Souza',
-curso:'Engenharia de Computação',
-email:'ana@exemplo.com',
-telefone:'7199999999',
-ativo: true,
-vinculo:'aluno'
-  },
-  {  
-id: 2,
-nome:'João',
-curso:'Engenharia de Software',
-email:'joao@exemplo.com',
-telefone:'71999999998',
-ativo:true,
-vinculo:'professor'  
-  },
-  {
-    id:3,
-    nome:'Maria',
-    curso: 'Analise e desenvolvimento de Sistemas',
-    email:'maria@exemplo.com',
-    ativo:true,
-    vinculo:'convidado'
-  },
-  {
-    id:4,
-    nome:'cibele',
-    curso:'enfermagem',
-    email:'cibele@maismais.com',
-    telefone:'719123478',
-    ativo:true,
-    vinculo:'aluno'
-  }
-];
+    ...PESSOAS,
+    // quinto registro propositalmente errado (o id 4 repetido é do desafio)
+    { id: 4, nome: 'Eva 2', curso: 'Medicina', email: 'eva.exemplo.com',
+      telefone: '7199', ativo: true, vinculo: 'aluno' }
+  ];
+
+  // calculado uma vez só
+  resultados = this.pessoas.map(pessoa => ({
+    pessoa,
+    erros: validarPessoa(pessoa)
+  }));
+
+  avisosDeId = validarIdsUnicos(this.pessoas);
 }
